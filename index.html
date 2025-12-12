@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài tập JS2</title>
+    <!-- Link CSS Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+  </head>
+  <body class="pt-5 pb-5">
+    <div class="accordion w-75 mx-auto" id="accordionExample">
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapseBT1"
+            aria-expanded="true"
+            aria-controls="collapseBT1"
+          >
+            Bài tập 1
+          </button>
+        </h2>
+        <div
+          id="collapseBT1"
+          class="accordion-collapse collapse show"
+          data-bs-parent="#accordionExample"
+        >
+          <div class="accordion-body">
+            <!-- Bài tập 1 -->
+            <section class="bt1">
+              <div class="container">
+                <h1 class="display-5 py-3 fw-bold text-center text-bg-primary">
+                  Bài tập 1: Quản lý tuyển sinh
+                </h1>
+                <p
+                  class="fs-5 p-5 fw-semibold text-danger border border-1 border-black rounded"
+                >
+                  Trong kỳ thi tuyển, một thí sinh sẽ trúng tuyển nếu có tổng
+                  điểm tổng kết lớn hơn hoặc bằng điểm chuẩn và không có môn
+                  điểm 0.
+                  <br />
+                  - Điểm tổng kết là tổng điểm của 3 môn thi và điểm ưu tiên
+                  <br />
+                  - Điểm ưu tiên bao gồm điểm ưu tiên theo khu vực và điểm ưu
+                  tiên theo đối tượng.
+                  <br />
+                  Viết chương trình nhập: điểm chuẩn của hội đồng, điểm 3 môn
+                  thi của thí sinh, khu vực (nhập x nếu không thuộc khu vực ưu
+                  tiên). Cho biết thí sinh đó đậu hay rớt và tổng số điểm đạt
+                  được.
+                </p>
+
+                <form class="card" id="form-bt1">
+                  <div class="card-img-top">
+                    <img
+                      class="d-block mx-auto my-3 w-100"
+                      src="/img/bai1.png"
+                      alt=""
+                    />
+                  </div>
+                  <div class="card-body row">
+                    <!-- input điểm chuẩn -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="diemChuan"
+                        >Điểm chuẩn</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="diemChuan"
+                          type="text"
+                          placeholder="Nhập điểm chuẩn"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <!-- input khu vực -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="khuVuc">Khu Vực</label>
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-caret-down-fill"></i>
+                        </span>
+                        <select class="form-select" id="khuVuc">
+                          <option value="0" selected>Chọn khu vực</option>
+                          <option value="2">Khu vực A</option>
+                          <option value="1">Khu vực B</option>
+                          <option value="0.5">Khu vực C</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- input đối tượng -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="doiTuong">Đối Tượng</label>
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-caret-down-fill"></i>
+                        </span>
+                        <select class="form-select" id="doiTuong">
+                          <option value="0" selected>Chọn khu vực</option>
+                          <option value="2.5">Đối tượng 1</option>
+                          <option value="2.5">Đối tượng 2</option>
+                          <option value="1">Đối tượng 3</option>
+                        </select>
+                      </div>
+                    </div>
+                    <!-- input điểm môn 1 -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="diemMon1"
+                        >Điểm môn thứ 1</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="diemMon1"
+                          type="text"
+                          placeholder="Nhập điểm môn thứ 1"
+                        />
+                      </div>
+                    </div>
+                    <!-- input điểm môn 2 -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="diemMon2"
+                        >Điểm môn thứ 2</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="diemMon2"
+                          type="text"
+                          placeholder="Nhập điểm môn thứ 2"
+                        />
+                      </div>
+                    </div>
+                    <!-- input điểm môn 3 -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="diemMon3"
+                        >Điểm môn thứ 3</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="diemMon3"
+                          type="text"
+                          placeholder="Nhập điểm môn thứ 3"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="card-footer btn btn-outline-success"
+                    id="submitKQ1"
+                  >
+                    Nhập kết quả
+                  </button>
+                </form>
+                <div
+                  class="alert alert-success mt-3 py-3 fs-3 fw-bold text-primary"
+                  id="kqBT1"
+                ></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapseBT2"
+            aria-expanded="false"
+            aria-controls="collapseBT2"
+          >
+            Bài tập 2
+          </button>
+        </h2>
+        <div
+          id="collapseBT2"
+          class="accordion-collapse collapse"
+          data-bs-parent="#accordionExample"
+        >
+          <div class="accordion-body">
+            <!-- Bài tập 2 -->
+            <section class="bt2">
+              <div class="container">
+                <h1 class="display-5 py-3 fw-bold text-center text-bg-primary">
+                  Bài tập 2: Tính tiền điện
+                </h1>
+                <div
+                  class="fs-5 p-3 fw-semibold text-danger border border-1 border-black rounded"
+                >
+                  <p>Tính và xuất Tiền trả theo quy tắc:</p>
+
+                  <br />
+                  <ul>
+                    <li>50kw đầu: 500d/kw</li>
+                    <li>50kw kế: 650d/kw</li>
+                    <li>100kw kế: 850d/kw</li>
+                    <li>150kw kế: 1100d/kw</li>
+                    <li>Còn lại: 1300d/kw</li>
+                  </ul>
+                </div>
+                <form class="card mt-3" id="form-bt2">
+                  <div class="card-body row">
+                    <!-- input tên người nộp -->
+                    <div class="col-md-6">
+                      <label class="form-label" for="tenNop"
+                        >Tên người nộp</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-person-fill"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="tenNop"
+                          type="text"
+                          placeholder="Nhập tên người nộp"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <!-- input số KW -->
+                    <div class="col-md-6">
+                      <label class="form-label" for="soKW">Số KW</label>
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="soKW"
+                          type="text"
+                          placeholder="Nhập số kW"
+                          value="0"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="card-footer btn btn-outline-success"
+                    id="submitKQ2"
+                  >
+                    Nhập kết quả
+                  </button>
+                </form>
+                <div
+                  class="alert alert-success mt-3 py-3 fs-3 fw-bold text-primary"
+                  id="kqBT2"
+                ></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapseBT3"
+            aria-expanded="false"
+            aria-controls="collapseBT3"
+          >
+            Bài tập 3
+          </button>
+        </h2>
+        <div
+          id="collapseBT3"
+          class="accordion-collapse collapse"
+          data-bs-parent="#accordionExample"
+        >
+          <div class="accordion-body">
+            <!-- Bài tập 3 -->
+            <section class="bt3">
+              <div class="container">
+                <h1 class="display-5 py-3 fw-bold text-center text-bg-primary">
+                  Bài tập 3: Tính thuế thu nhập cá nhân
+                </h1>
+                <p
+                  class="fs-5 p-5 fw-semibold text-danger border border-1 border-black rounded"
+                >
+                  Viết chương trình nhập vào thông tin của 1 cá nhân (Họ tên,
+                  tổng thu nhập năm, số người phụ thuộc). Tính và xuất thuế thu
+                  nhập cá nhân phải trả theo quy định sau:
+                  <br />
+                  - Thu nhập chịu thuế = Tổng thu nhập năm - 4tr- Số người phụ
+                  thuộc * 1.6tr
+                </p>
+                <form class="card" id="form-bt3">
+                  <div class="card-img-top">
+                    <img
+                      class="d-block mx-auto my-3 w-100"
+                      src="/img/bai3.png"
+                      alt=""
+                    />
+                  </div>
+                  <div class="card-body row">
+                    <!-- input Họ Tên -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="hoTenNop">Họ Tên</label>
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-person-fill"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="hoTenNop"
+                          type="text"
+                          placeholder="Họ tên người nộp"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <!-- input tổng thu nhập năm -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="tongThuNhap"
+                        >Tổng thu nhập năm</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-cash"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="tongThuNhap"
+                          type="text"
+                          placeholder="Tổng thu nhập năm (triệu)"
+                          required
+                        />
+                      </div>
+                    </div>
+                    <!-- input số người phụ thuộc -->
+                    <div class="col-md-4">
+                      <label class="form-label" for="soNguoiPhuThuoc"
+                        >Số người phụ thuộc</label
+                      >
+                      <div class="input-group">
+                        <span class="input-group-text">
+                          <i class="bi bi-123"></i>
+                        </span>
+                        <input
+                          class="form-control"
+                          id="soNguoiPhuThuoc"
+                          type="text"
+                          placeholder="Nhập số người phụ thuộc"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="card-footer btn btn-outline-success"
+                    id="submitKQ4"
+                  >
+                    Nhập kết quả
+                  </button>
+                </form>
+                <div
+                  class="alert alert-success mt-3 py-3 fs-3 fw-bold text-primary"
+                  id="kqBT4"
+                ></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button
+            class="accordion-button collapsed"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#collapseBT4"
+            aria-expanded="false"
+            aria-controls="collapseBT4"
+          >
+           Bài tập 4
+          </button>
+        </h2>
+        <div
+          id="collapseBT4"
+          class="accordion-collapse collapse"
+          data-bs-parent="#accordionExample"
+        >
+          <div class="accordion-body">
+            <!-- Bài tập 4 -->
+            <section class="bt4">
+              <div class="container">
+                <h1 class="display-5 py-3 fw-bold text-center text-bg-primary">
+                  Bài tập 4: Tính hóa đơn cáp
+                </h1>
+                
+
+                <form class="card p-3" id="form-bt4">
+                  <div class="row g-3">
+                    <!-- Mã khách hàng -->
+                    <div class="col-md-4">
+                      <label class="form-label">Mã khách hàng</label>
+                      <input
+                        id="maKH"
+                        class="form-control"
+                        type="text"
+                        placeholder="Nhập mã khách hàng"
+                        required
+                      />
+                    </div>
+
+                    <!-- Loại khách hàng -->
+                    <div class="col-md-4">
+                      <label class="form-label">Loại khách hàng</label>
+                      <select id="loaiKH" class="form-select">
+                        <option value="nd" selected>Nhà dân</option>
+                        <option value="dn">Doanh nghiệp</option>
+                      </select>
+                    </div>
+
+                    <!-- Số kết nối (chỉ hiện cho doanh nghiệp) -->
+                    <div class="col-md-4" id="group-soKetNoi">
+                      <label class="form-label">Số kết nối</label>
+                      <input
+                        id="soKetNoi"
+                        class="form-control"
+                        type="number"
+                        min="0"
+                        value="0"
+                      />
+                    </div>
+
+                    <!-- Số kênh cao cấp -->
+                    <div class="col-md-4">
+                      <label class="form-label">Số kênh cao cấp</label>
+                      <input
+                        id="soKenh"
+                        class="form-control"
+                        type="number"
+                        min="0"
+                        value="0"
+                      />
+                    </div>
+                  </div>
+
+                  <button class="btn btn-outline-success mt-3">
+                    Tính tiền cáp
+                  </button>
+                </form>
+
+                <div
+                  id="kqBT4_cable"
+                  class="alert alert-info mt-3 fs-4 fw-bold"
+                ></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Link JS Bootstrap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <!-- Link JS -->
+    <script src="/js/index.js"></script>
+  </body>
+</html>
